@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: inflationshield
+  datasource:
+    url: jdbc:h2:file:./data/inflationshield;AUTO_SERVER=TRUE
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8080
+
+# Illustrative assumptions used for projections. All values are percents.
+inflationshield:
+  returns:
+    inflation: 8.00
+    fixed-deposit: 7.00
+    mutual-fund: 10.00
+    stock: 13.00
