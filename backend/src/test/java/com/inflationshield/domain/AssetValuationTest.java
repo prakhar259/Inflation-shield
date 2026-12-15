@@ -93,6 +93,27 @@ class AssetValuationTest {
     }
 
     @Test
+    void cashCountsInTotalButNotInAllocation() {
+        Portfolio portfolio = new Portfolio(new Investor("Test Investor", LocalDate.of(1990, 5, 1)));
+        assertThat(portfolio.getCashBalance()).isEqualByComparingTo("0.00");
+        portfolio.deposit(new BigDecimal("500.255"));
+        assertThat(portfolio.getCashBalance()).isEqualByComparingTo("500.26");
+
+        portfolio.addAsset(new MutualFund("MF", "S1", new BigDecimal("100"), new BigDecimal("10")));
+        portfolio.addAsset(new Stock("Stock", "ABC", 10, new BigDecimal("100")));
+        assertThat(portfolio.investedValue(START)).isEqualByComparingTo("2000.00");
+        assertThat(portfolio.totalValue(START)).isEqualByComparingTo("2500.26");
+        assertThat(portfolio.currentAllocation(START).orElseThrow().getMfPercent()).isEqualByComparingTo("50.00");
+
+        portfolio.withdrawCash(new BigDecimal("500.00"));
+        assertThat(portfolio.getCashBalance()).isEqualByComparingTo("0.26");
+        assertThatThrownBy(() -> portfolio.withdrawCash(new BigDecimal("0.27")))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Not enough cash");
+        assertThatThrownBy(() -> portfolio.deposit(new BigDecimal("-1"))).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     void portfolioTotalsAndActualAllocation() {
         Portfolio portfolio = new Portfolio(new Investor("Test Investor", LocalDate.of(1990, 5, 1)));
         assertThat(portfolio.currentAllocation(START)).isEmpty();

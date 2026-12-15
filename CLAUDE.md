@@ -79,6 +79,14 @@ System detects drift -> Advisor creates RebalanceRequest with amounts -> Investo
 - Seed sample data on startup (one user per role, sample assets and goals) so the app is demo-ready.
 - Percentages are stored and passed as percent values (7.00 means 7%); divide by 100 only inside the math helpers in `domain.Money`.
 - FD interest is credited per completed compounding period, so exponents are always whole numbers and `BigDecimal.pow` is enough (no double-based fractional powers).
+- FDs are locked until maturity: a rebalance never sells an FD surplus; MF and stocks are balanced between themselves in the target ratio instead.
+- "Small portfolio" (below `inflationshield.rebalance.small-portfolio-limit`) + new money => contribution-only rebalance: new money goes to underweight assets, nothing is sold.
+- Orders split across existing holdings in proportion to value; with no holding, new money goes to `inflationshield.market.default-fund` / `default-stock`. Orders below `min-order` are skipped.
+- Portfolio cash balance: contributions are deposited as cash, buy and FD orders withdraw from it, and sells deposit proceeds. Whole-share leftovers stay in cash. Free cash (cash minus open buy orders and unsent lump-sum installments) is invested by the next rebalance. Sell orders are created before buys; a buy fails with 400 if its sells have not run yet. Allocation and drift ignore cash; total value includes it.
+- The primary goal (nearest goal not yet passed) drives the goal mix; with no goal the age mix is used.
+- Auth is session-based: JSON `POST /api/auth/login`, HttpOnly SameSite=Lax cookie, CSRF disabled for the JSON API. Vite proxies `/api` to 8080 in dev so the cookie is same-origin.
+- Demo accounts (seeded on first start when the DB is empty): sysadmin, entadmin, bankadmin, investor, investor2, advisor, banker, broker, fundmanager; password `demo1234`. Delete `backend/data/` to reseed.
+- Tests use the `test` profile (in-memory H2) and the seeded data.
 
 ## Commands
 

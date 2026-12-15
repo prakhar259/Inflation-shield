@@ -14,11 +14,12 @@ import java.math.BigDecimal;
 public record ReturnAssumptions(BigDecimal inflation, BigDecimal fixedDeposit,
                                 BigDecimal mutualFund, BigDecimal stock) {
 
+    /** Rates are normalized to 2 places (YAML reads 8.00 as the float 8.0). */
     public ReturnAssumptions {
-        Money.requireNonNegative(inflation, "Inflation");
-        Money.requireNonNegative(fixedDeposit, "FD return");
-        Money.requireNonNegative(mutualFund, "MF return");
-        Money.requireNonNegative(stock, "Stock return");
+        inflation = Money.percent(Money.requireNonNegative(inflation, "Inflation"));
+        fixedDeposit = Money.percent(Money.requireNonNegative(fixedDeposit, "FD return"));
+        mutualFund = Money.percent(Money.requireNonNegative(mutualFund, "MF return"));
+        stock = Money.percent(Money.requireNonNegative(stock, "Stock return"));
     }
 
     /** The project defaults: inflation 8%, FD 7%, MF 10%, Stocks 13%. */

@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:inflationshield-test;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+inflationshield:
+  market:
+    refresh-ms: 3600000
