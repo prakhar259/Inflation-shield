@@ -1,0 +1,8 @@
+# Optional offline database: run with --spring.profiles.active=h2 to use an H2 file in ./data
+# instead of MySQL.
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/inflationshield;AUTO_SERVER=TRUE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver

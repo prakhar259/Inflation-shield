@@ -12,7 +12,7 @@ Architecture: Java Spring Boot REST API (all business logic) + React single-page
 ## Backend tech constraints
 
 - Java 17, Spring Boot 3, Maven. Spring Web, Spring Data JPA, Spring Security, Validation.
-- Database: H2 (file mode) for development; keep JPA entities portable so MySQL can be swapped in.
+- Database: MySQL 8 (`localhost:3306/inflationshield`, created on first start; password from env var `MYSQL_PASSWORD`, user `MYSQL_USERNAME` default root, URL override `MYSQL_URL`). Tests use in-memory H2; the `h2` profile runs on an H2 file. Keep JPA entities portable across both.
 - Auth: Spring Security with role-based access (one role per user account). Use session or JWT; every endpoint checks the caller's role.
 - JUnit 5 + Spring Boot Test. Write tests for all financial math before exposing it through controllers.
 - ALL money and percentages use `BigDecimal` (never double/float). RoundingMode.HALF_UP, scale 2 for currency. Serialize money to JSON as strings (e.g. "1250.00") so JavaScript never does float math on it.
@@ -85,7 +85,7 @@ System detects drift -> Advisor creates RebalanceRequest with amounts -> Investo
 - Portfolio cash balance: contributions are deposited as cash, buy and FD orders withdraw from it, and sells deposit proceeds. Whole-share leftovers stay in cash. Free cash (cash minus open buy orders and unsent lump-sum installments) is invested by the next rebalance. Sell orders are created before buys; a buy fails with 400 if its sells have not run yet. Allocation and drift ignore cash; total value includes it.
 - The primary goal (nearest goal not yet passed) drives the goal mix; with no goal the age mix is used.
 - Auth is session-based: JSON `POST /api/auth/login`, HttpOnly SameSite=Lax cookie, CSRF disabled for the JSON API. Vite proxies `/api` to 8080 in dev so the cookie is same-origin.
-- Demo accounts (seeded on first start when the DB is empty): sysadmin, entadmin, bankadmin, investor, investor2, advisor, banker, broker, fundmanager; password `demo1234`. Delete `backend/data/` to reseed.
+- Demo accounts (seeded on first start when the DB is empty): sysadmin, entadmin, bankadmin, investor, investor2, advisor, banker, broker, fundmanager; password `demo1234`. To reseed, drop the `inflationshield` MySQL database (or delete `backend/data/` with the `h2` profile).
 - Tests use the `test` profile (in-memory H2) and the seeded data.
 
 ## Commands

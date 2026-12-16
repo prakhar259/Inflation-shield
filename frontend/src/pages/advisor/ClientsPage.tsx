@@ -76,7 +76,7 @@ function RebalancePanel({ client, onSent }: { client: ClientSummary; onSent: () 
       <Card title={`Rebalance ${client.name}`}>
         <form className="inline-form" onSubmit={applyContribution} noValidate>
           <label className="field field-inline">
-            <span>New money with this rebalance (₹)</span>
+            <span>New money with this rebalance ($)</span>
             <input inputMode="decimal" value={contributionInput} onChange={(e) => setContributionInput(e.target.value)} placeholder="0" />
           </label>
           <button type="submit" className="btn btn-small">Recalculate</button>

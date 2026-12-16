@@ -70,7 +70,7 @@ function NewGoalForm({ onCreated }: { onCreated: () => void }) {
           {err('name') && <small className="field-error">{err('name')}</small>}
         </label>
         <label className="field">
-          <span>Target amount (₹)</span>
+          <span>Target amount ($)</span>
           <input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="2500000" />
           {err('targetAmount') && <small className="field-error">{err('targetAmount')}</small>}
         </label>

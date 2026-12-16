@@ -1,10 +1,13 @@
 spring:
   application:
     name: inflationshield
+  # MySQL 8 on localhost. The database is created on first start and tables by Hibernate.
+  # The password comes only from the MYSQL_PASSWORD environment variable, never from this file.
   datasource:
-    url: jdbc:h2:file:./data/inflationshield;AUTO_SERVER=TRUE
-    username: sa
-    password: ""
+    # allowPublicKeyRetrieval lets a local MySQL 8 (caching_sha2_password) log in without SSL keys.
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/inflationshield?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${MYSQL_USERNAME:inflationshield}
+    password: ${MYSQL_PASSWORD:}
   jpa:
     hibernate:
       ddl-auto: update
@@ -43,8 +46,8 @@ inflationshield:
   market:
     provider: mock                 # mock | live (live needs FINNHUB_API_KEY)
     refresh-ms: 300000
-    default-fund: NIFTY50IDX
-    default-stock: NIFTYBEES
+    default-fund: FNCMX
+    default-stock: QQQ
     finnhub-api-key: ${FINNHUB_API_KEY:}
   cors:
     allowed-origins: http://localhost:5173

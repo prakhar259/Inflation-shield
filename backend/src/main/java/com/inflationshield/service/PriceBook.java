@@ -25,15 +25,18 @@ public class PriceBook {
 
     public PriceBook(Clock clock) {
         this.clock = clock;
-        seedStock("NIFTYBEES", "Nifty 50 ETF", "265.40");
-        seedStock("INFY", "Infosys", "1850.25");
-        seedStock("TCS", "Tata Consultancy Services", "4120.00");
-        seedStock("HDFCBANK", "HDFC Bank", "1725.60");
-        seedStock("RELIANCE", "Reliance Industries", "2890.10");
-        seedFund("NIFTY50IDX", "Nifty 50 Index Fund - Direct Growth", "245.3120");
-        seedFund("FLEXICAP", "Flexi Cap Fund - Direct Growth", "98.4500");
-        seedFund("SHORTDEBT", "Short Duration Debt Fund - Direct Growth", "42.1875");
-        seedFund("MIDCAP150", "Midcap 150 Index Fund - Direct Growth", "31.9025");
+        // Nasdaq-listed stocks and ETF. Prices are illustrative, not live quotes.
+        seedStock("QQQ", "Invesco QQQ Trust (Nasdaq-100 ETF)", "520.00");
+        seedStock("AAPL", "Apple Inc.", "230.00");
+        seedStock("MSFT", "Microsoft Corporation", "445.00");
+        seedStock("NVDA", "NVIDIA Corporation", "135.00");
+        seedStock("GOOGL", "Alphabet Inc. Class A", "175.00");
+        seedStock("AMZN", "Amazon.com, Inc.", "200.00");
+        // Mutual funds by their Nasdaq fund tickers. NAVs are illustrative.
+        seedFund("FNCMX", "Fidelity Nasdaq Composite Index Fund", "210.5000");
+        seedFund("FCNTX", "Fidelity Contrafund", "20.4500");
+        seedFund("VBIRX", "Vanguard Short-Term Bond Index Fund Admiral", "10.2000");
+        seedFund("VIMAX", "Vanguard Mid-Cap Index Fund Admiral", "340.0000");
     }
 
     private void seedStock(String code, String name, String price) {

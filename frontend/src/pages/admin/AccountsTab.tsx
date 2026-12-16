@@ -132,7 +132,7 @@ export function AccountsTab({ isSystemAdmin }: { isSystemAdmin: boolean }) {
             <>
               <label className="field"><span>Date of birth</span><input type="date" value={dob} onChange={(e) => setDob(e.target.value)} />
                 {err('dateOfBirth') && <small className="field-error">{err('dateOfBirth')}</small>}</label>
-              <label className="field"><span>Monthly contribution (₹)</span><input inputMode="decimal" value={monthly} onChange={(e) => setMonthly(e.target.value)} />
+              <label className="field"><span>Monthly contribution ($)</span><input inputMode="decimal" value={monthly} onChange={(e) => setMonthly(e.target.value)} />
                 {err('monthlyContribution') && <small className="field-error">{err('monthlyContribution')}</small>}</label>
               <label className="field"><span>Advisor</span>
                 <select value={advisorId} onChange={(e) => setAdvisorId(e.target.value)}>

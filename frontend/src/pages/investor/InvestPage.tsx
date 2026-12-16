@@ -30,7 +30,7 @@ function ContributionForm() {
       <p className="muted">The amount is split by your final mix and sent to the bank, fund house and broker.</p>
       <form className="inline-form" onSubmit={submit} noValidate>
         <label className="field field-inline">
-          <span>Amount (₹)</span>
+          <span>Amount ($)</span>
           <input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="15000" />
         </label>
         <button type="submit" className="btn btn-primary" disabled={action.busy}>{action.busy ? 'Sending…' : 'Invest'}</button>
@@ -84,7 +84,7 @@ function MonthlyPlanForm() {
       </Async>
       <form className="inline-form" onSubmit={submit} noValidate>
         <label className="field field-inline">
-          <span>New monthly amount (₹)</span>
+          <span>New monthly amount ($)</span>
           <input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
         </label>
         <button type="submit" className="btn" disabled={action.busy}>{action.busy ? 'Saving…' : 'Save'}</button>
@@ -120,7 +120,7 @@ function LumpSum() {
       <p className="muted">The FD part is invested on day one; the mutual fund and stock parts are spread evenly over 12 months.</p>
       <form className="inline-form" onSubmit={submit} noValidate>
         <label className="field field-inline">
-          <span>Amount (₹)</span>
+          <span>Amount ($)</span>
           <input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="500000" />
         </label>
         <button type="submit" className="btn btn-primary" disabled={action.busy}>{action.busy ? 'Planning…' : 'Plan & invest'}</button>

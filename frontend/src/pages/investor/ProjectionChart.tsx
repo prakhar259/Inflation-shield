@@ -9,9 +9,10 @@ import { formatMoney, formatPercent, validateAmount } from '../../components/for
 const YEAR_OPTIONS = [5, 10, 20, 30];
 
 function compact(value: number): string {
-  if (value >= 1e7) return `₹${Math.round(value / 1e5) / 100}Cr`;
-  if (value >= 1e5) return `₹${Math.round(value / 1e3) / 100}L`;
-  return `₹${Math.round(value)}`;
+  if (value >= 1e9) return `$${Math.round(value / 1e7) / 100}B`;
+  if (value >= 1e6) return `$${Math.round(value / 1e4) / 100}M`;
+  if (value >= 1e3) return `$${Math.round(value / 10) / 100}K`;
+  return `$${Math.round(value)}`;
 }
 
 /** Nominal vs inflation-adjusted projection from the backend. Numbers only position the lines. */

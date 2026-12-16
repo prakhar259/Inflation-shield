@@ -152,7 +152,7 @@ class RebalanceFlowTest {
     }
 
     @Test
-    void executedContributionKeepsEveryRupee() {
+    void executedContributionKeepsEveryDollar() {
         loginAs("investor");
         BigDecimal totalBefore = portfolioService.currentPortfolio().totalValue();
         var response = portfolioService.contribute(new BigDecimal("15000"));

@@ -3,17 +3,25 @@
 Splits an investor's money across Fixed Deposits, Mutual Funds and Stocks so the portfolio's real
 return beats 8% inflation, adjusted for age and goals. INFO 5100 final project.
 
-- `backend/` Spring Boot 3 REST API (Java 17): all business logic, H2 database, Spring Security sessions
+- `backend/` Spring Boot 3 REST API (Java 17): all business logic, MySQL 8 database, Spring Security sessions
 - `frontend/` React 18 + Vite + TypeScript SPA: display only
 
 ## Run it
 
-Backend (http://localhost:8080):
+Database: MySQL 8 must be running on localhost:3306. The backend creates the `inflationshield`
+database and its tables on first start. Give it your MySQL password through an environment
+variable (never put it in a file in the repo). The user defaults to `root`; set `MYSQL_USERNAME`
+or `MYSQL_URL` to change the user or server.
+
+Backend (http://localhost:8080), in PowerShell:
 
 ```
 cd backend
-mvnw.cmd spring-boot:run      # or: mvn spring-boot:run
+$env:MYSQL_PASSWORD = "your-mysql-password"
+.\mvnw.cmd spring-boot:run      # or: mvn spring-boot:run
 ```
+
+No MySQL? Run with an H2 file database instead: `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=h2"`.
 
 Frontend (http://localhost:5173):
 
@@ -36,7 +44,9 @@ Open http://localhost:5173 and sign in with any demo account below (password `de
 | `entadmin`, `bankadmin` | Enterprise Admin | their enterprise |
 | `sysadmin` | System Admin | whole ecosystem |
 
-Demo data is created on first start. Delete `backend/data/` to start over.
+Demo data is created on first start when the database is empty. To start over, drop the
+`inflationshield` schema in MySQL Workbench (or run `DROP DATABASE inflationshield;`) and restart
+the backend.
 
 ## Demo: yearly rebalance
 

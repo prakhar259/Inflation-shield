@@ -113,10 +113,10 @@ public class DataSeeder implements ApplicationRunner {
         Portfolio ashaPortfolio = portfolios.save(new Portfolio(asha));
         ashaPortfolio.addAsset(new FixedDeposit("FD - Harbor Bank", new BigDecimal("150000"), new BigDecimal("7.10"),
                 4, today.minusMonths(11), 24));
-        ashaPortfolio.addAsset(fund("NIFTY50IDX", "1200"));
-        ashaPortfolio.addAsset(fund("FLEXICAP", "900"));
-        ashaPortfolio.addAsset(stock("NIFTYBEES", 400));
-        ashaPortfolio.addAsset(stock("INFY", 60));
+        ashaPortfolio.addAsset(fund("FNCMX", "1400"));
+        ashaPortfolio.addAsset(fund("FCNTX", "4300"));
+        ashaPortfolio.addAsset(stock("QQQ", 200));
+        ashaPortfolio.addAsset(stock("AAPL", 480));
         goals.save(new Goal(asha, "Home down payment", new BigDecimal("3000000"), today.plusMonths(90)));
         goals.save(new Goal(asha, "Retirement corpus", new BigDecimal("50000000"), today.plusYears(28)));
         UserAccount ashaAccount = accounts.save(UserAccount.member("investor", hash, "Asha Verma", investorOrg, asha));
@@ -127,10 +127,10 @@ public class DataSeeder implements ApplicationRunner {
         Portfolio rajeshPortfolio = portfolios.save(new Portfolio(rajesh));
         rajeshPortfolio.addAsset(new FixedDeposit("FD - Harbor Bank", new BigDecimal("800000"), new BigDecimal("7.25"),
                 4, today.minusMonths(20), 36));
-        rajeshPortfolio.addAsset(fund("SHORTDEBT", "6000"));
-        rajeshPortfolio.addAsset(fund("NIFTY50IDX", "1000"));
-        rajeshPortfolio.addAsset(stock("TCS", 50));
-        rajeshPortfolio.addAsset(stock("HDFCBANK", 100));
+        rajeshPortfolio.addAsset(fund("VBIRX", "24800"));
+        rajeshPortfolio.addAsset(fund("FNCMX", "1165"));
+        rajeshPortfolio.addAsset(stock("MSFT", 460));
+        rajeshPortfolio.addAsset(stock("NVDA", 1280));
         goals.save(new Goal(rajesh, "Retirement", new BigDecimal("15000000"), today.plusMonths(56)));
         accounts.save(UserAccount.member("investor2", hash, "Rajesh Iyer", investorOrg, rajesh));
         history(rajeshPortfolio, today, "800000.00", "500000.00", "380000.00");

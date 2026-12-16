@@ -1,6 +1,6 @@
 // Display formatting done on strings only, so no float math touches money.
 
-/** "1234567.5" -> "₹12,34,567.50" (Indian digit grouping). */
+/** "1234567.5" -> "$1,234,567.50" (US dollars, thousands grouping). */
 export function formatMoney(value: string | null | undefined): string {
   if (value === null || value === undefined || value === '') return '-';
   let s = value.trim();
@@ -9,16 +9,11 @@ export function formatMoney(value: string | null | undefined): string {
   const [intRaw, fracRaw = ''] = s.split('.');
   const intPart = intRaw.replace(/^0+(?=\d)/, '') || '0';
   const frac = (fracRaw + '00').slice(0, 2);
-  let grouped = intPart;
-  if (intPart.length > 3) {
-    const last3 = intPart.slice(-3);
-    const rest = intPart.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',');
-    grouped = `${rest},${last3}`;
-  }
-  return `${negative ? '-' : ''}₹${grouped}.${frac}`;
+  const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return `${negative ? '-' : ''}$${grouped}.${frac}`;
 }
 
-/** Signed money for buy/sell amounts: "+₹1,000.00" / "-₹500.00". */
+/** Signed money for buy/sell amounts: "+$1,000.00" / "-$500.00". */
 export function formatSignedMoney(value: string): string {
   if (isZero(value)) return formatMoney(value);
   return value.trim().startsWith('-') ? formatMoney(value) : `+${formatMoney(value)}`;

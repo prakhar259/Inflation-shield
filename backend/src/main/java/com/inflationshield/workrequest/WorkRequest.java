@@ -96,7 +96,7 @@ public abstract class WorkRequest {
         this.createdAt = createdAt;
     }
 
-    /** Short human-readable description, e.g. "BUY INR 5,000.00 of NIFTYBEES". */
+    /** Short human-readable description, e.g. "BUY 5000.00 of QQQ". */
     public abstract String summary();
 
     /** Type-specific fields for display, values already formatted as strings. */
