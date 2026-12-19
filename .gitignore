@@ -16,3 +16,6 @@ frontend/dist/
 # Secrets
 .env
 .env.*
+
+# OneNote notebook stubs
+*.onetoc2

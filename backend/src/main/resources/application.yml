@@ -1,25 +1,55 @@
 spring:
   application:
     name: inflationshield
+  # MySQL 8 on localhost. The database is created on first start and tables by Hibernate.
+  # The password comes only from the MYSQL_PASSWORD environment variable, never from this file.
   datasource:
-    url: jdbc:h2:file:./data/inflationshield;AUTO_SERVER=TRUE
-    username: sa
-    password: ""
+    # allowPublicKeyRetrieval lets a local MySQL 8 (caching_sha2_password) log in without SSL keys.
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/inflationshield?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${MYSQL_USERNAME:inflationshield}
+    password: ${MYSQL_PASSWORD:}
   jpa:
     hibernate:
       ddl-auto: update
     open-in-view: false
   h2:
     console:
-      enabled: true
+      enabled: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
 
 server:
   port: 8080
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        same-site: lax
+        http-only: true
 
-# Illustrative assumptions used for projections. All values are percents.
 inflationshield:
+  # Illustrative assumptions used for projections. All values are percents.
   returns:
     inflation: 8.00
     fixed-deposit: 7.00
     mutual-fund: 10.00
     stock: 13.00
+  rebalance:
+    drift-threshold: 5.00          # percentage points before a portfolio is flagged
+    small-portfolio-limit: 500000.00
+    min-order: 100.00              # trades below this are skipped
+  fd:
+    default-rate: 7.00
+    default-tenure-months: 12
+    compounding-per-year: 4
+  market:
+    provider: mock                 # mock | live (live needs FINNHUB_API_KEY)
+    refresh-ms: 300000
+    default-fund: FNCMX
+    default-stock: QQQ
+    finnhub-api-key: ${FINNHUB_API_KEY:}
+  cors:
+    allowed-origins: http://localhost:5173
+  seed:
+    enabled: true
